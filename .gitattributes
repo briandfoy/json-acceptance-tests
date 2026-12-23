@@ -1,0 +1,3 @@
+# these files have odd bytes on purpose, so leave the line endings alone
+JSONTestSuite/** -text
+extra/** -text

@@ -8,6 +8,23 @@ I also found
 [https://code.google.com/archive/p/json-test-suite/downloads] but
 haven't looked at it yet.
 
+## The tests
+
+* `json-checker/` has the files from JSON.org. The names start with
+  `pass` or `fail`.
+* `JSONTestSuite/` has the files from Nicolas Seriot's
+  [JSONTestSuite](https://github.com/nst/JSONTestSuite), at commit
+  [1ef36fa](https://github.com/nst/JSONTestSuite/commit/1ef36fa01286573e846ac449e8683f8833c5b26a).
+  He explains them in
+  [Parsing JSON is a Minefield](http://seriot.ch/parsing_json.php).
+    * `test_parsing/` names start with `y_` (must accept), `n_` (must
+      reject), or `i_` (can accept or reject).
+    * `test_transform/` has strange data that parsers may interpret
+      differently or reject.
+* `extra/` has cases that the article describes but JSONTestSuite doesn't
+  have, such as UTF-32 and byte order marks that don't match the text.
+  The names start with `y_`, `n_`, or `i_` here too.
+
 ## Issues with the tests
 
 * fail1.json says a string can't be a top level value, but RFC 7159 says otherwise
@@ -24,7 +41,10 @@ haven't looked at it yet.
 
 You can use my work under the [Artistic License 2.0](LICENSE).
 
-These files came to me with no note of a license, but the
+The files in `JSONTestSuite/` are under the
+[MIT License](JSONTestSuite/LICENSE).
+
+The `json-checker/` files came to me with no note of a license, but the
 [JSON Checker code](http://www.json.org/JSON_checker/). I don't think
 this is a valid license since the terms "Good" and "Evil" aren't defined.
 Some people already think JavaScript is evil. So how woudl that work?
